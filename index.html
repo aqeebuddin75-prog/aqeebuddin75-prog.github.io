@@ -3,153 +3,747 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Swallow.io — Official Game Page | Aqeeb Studio</title>
-  <meta name="description" content="Swallow.io by Aqeeb Studio — Fast-paced spider arena survival game on Android. Trap rivals in webs, devour mass, evolve your arachnid, and climb the Ranked Leagues." />
+  <title>Swallow.io — Aqeeb Studio</title>
+  <meta name="description" content="Swallow.io by Aqeeb Studio — Fast-paced arachnid survival arena on Android. Shoot silk webs, hard-lock rivals, evolve your spider, and climb the Ranked Leagues." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #07090e;
+      --bg-elev: #0d111a;
+      --bg-soft: #121826;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --muted: #93a0b8;
+      --dim: #5e6a80;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0f1d3a 0%, #04070d 65%);
-      color: #f8fafc;
-      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 9, 14, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding: 40px 20px;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .container {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #07090e !important;
+      font-weight: 600 !important;
+      font-size: 0.86rem !important;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Hero Section with Subtle Interactive Arena Canvas */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #arena-canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 780px;
-      background: rgba(13, 21, 38, 0.92);
-      border: 1px solid #1e293b;
-      border-radius: 24px;
-      padding: 40px 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      text-align: center;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
     }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #38bdf8;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 84px 24px 76px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #38bdf8, #10b981);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
-    }
-    .subtitle {
-      color: #94a3b8;
-      font-size: 1.05rem;
-      line-height: 1.6;
-      max-width: 580px;
-      margin: 0 auto 28px;
-    }
-    .cta {
-      display: inline-block;
-      padding: 14px 30px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.6rem, 5.4vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
       color: #ffffff;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      letter-spacing: 0.8px;
-      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35);
-      transition: transform 0.15s ease;
     }
-    .cta:hover { transform: translateY(-2px); }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin: 36px 0 32px;
-      text-align: left;
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.7;
     }
-    .card {
-      background: #080d18;
-      border: 1px solid #152036;
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .card h3 {
-      color: #38bdf8;
-      font-size: 0.95rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-    .links {
+    .hero-actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 18px;
-      padding-top: 22px;
-      border-top: 1px solid #1e293b;
-      font-size: 0.9rem;
+      gap: 14px;
+      margin-bottom: 40px;
     }
-    .links a {
-      color: #38bdf8;
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: var(--text);
+      color: #07090e;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #ffffff; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .links a:hover { text-decoration: underline; }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* Right Hero Visual: Tactical Arena Radar Card */
+    .radar-frame {
+      position: relative;
+      background: linear-gradient(180deg, rgba(18, 24, 38, 0.9) 0%, rgba(10, 14, 23, 0.96) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .radar-pill {
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .radar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .radar-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 84px 24px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 440px;
+      font-size: 0.96rem;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .tile {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+
+    .tile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+    }
+    .tile h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+    }
+    .tile p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* Evolutions Row */
+    .evo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .evo-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .evo-tier {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+    }
+    .evo-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+    .evo-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .evo-bar {
+      height: 3px;
+      width: 36px;
+      border-radius: 99px;
+      margin-top: auto;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 24px;
-      color: #64748b;
-      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #05070b;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+    }
+    .footer-col h4 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--dim);
+      margin-bottom: 14px;
+    }
+    .footer-col p, .footer-col a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 9px;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--dim);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 56px 20px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .span-7, .span-5, .span-4, .span-8 { grid-column: span 12; }
+      .evo-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 520px) {
+      .evo-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="badge">AQEEB STUDIO</div>
-    <h1>SWALLOW.IO</h1>
-    <p class="subtitle">
-      Enter the neon spider arena. Shoot silk webs to trap rivals, devour glowing mass,
-      unlock high-tier arachnid evolutions, and dominate the Ranked Leagues.
-    </p>
 
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.aqeebstudio.swallowio" target="_blank" rel="noopener">
-      Get It on Google Play
-    </a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+        </span>
+        AQEEB STUDIO
+      </a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#mechanics">Mechanics</a>
+        <a class="hide-sm" href="#evolutions">Evolutions</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.aqeebstudio.swallowio" target="_blank" rel="noopener">Google Play</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="features">
-      <div class="card">
-        <h3>WEB COMBAT</h3>
-        <p>Outmaneuver opponents with forward web shots, hard-lock traps, and high-speed boost escapes.</p>
+  <section class="hero">
+    <canvas id="arena-canvas"></canvas>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Android Arcade Survival &middot; Free to Play</div>
+        <h1>Trap. Devour.<br />Rule the Arena.</h1>
+        <p class="hero-desc">
+          <strong>Swallow.io</strong> is a high-speed arachnid survival game built for precision touch combat.
+          Fire silk webs to snare bigger predators, break free with timed boosts, evolve your spider rig, and climb six Ranked Leagues.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.aqeebstudio.swallowio" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.523.23-.995.61-1.335zm11.24 11.243l2.742 2.742-11.09 6.306 8.348-9.048zm3.767-2.141l2.435 1.385c.797.454.797 1.604 0 2.058l-2.435 1.385-2.99-2.99 2.99-1.838zM6.502 1.895l11.09 6.306-2.742 2.742-8.348-9.048z"/></svg>
+            Download on Google Play
+          </a>
+          <a class="btn-secondary" href="#mechanics">Explore Gameplay</a>
+        </div>
+
+        <div class="stats-strip">
+          <div>
+            <div class="stat-val">4</div>
+            <div class="stat-label">Evolutions</div>
+          </div>
+          <div>
+            <div class="stat-val">6</div>
+            <div class="stat-label">Ranked Leagues</div>
+          </div>
+          <div>
+            <div class="stat-val">10-Tier</div>
+            <div class="stat-label">RPG Upgrades</div>
+          </div>
+          <div>
+            <div class="stat-val">60 FPS</div>
+            <div class="stat-label">Native Android</div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>EVOLVE &amp; UPGRADE</h3>
-        <p>Unlock custom Spider Evolutions, Web Skins, Wake Trails, and 10-tier permanent RPG upgrades.</p>
-      </div>
-      <div class="card">
-        <h3>RANKED LEAGUES</h3>
-        <p>Climb from Bronze Crawler to Apex Predator with daily quests, weekly challenges, and Trophy Road rewards.</p>
-      </div>
-    </section>
 
-    <nav class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Use</a>
-    </nav>
-  </main>
+      <div class="radar-frame" aria-hidden="true">
+        <div class="radar-header">
+          <span>ARENA // SECTOR 18K</span>
+          <span class="radar-pill">LIVE COMBAT</span>
+        </div>
+        <svg class="radar-svg" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="webGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- Subtle Radar Rings -->
+          <circle cx="200" cy="160" r="130" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6" />
+          <circle cx="200" cy="160" r="85" stroke="rgba(255,255,255,0.08)" />
+          <circle cx="200" cy="160" r="42" stroke="rgba(56,189,248,0.22)" />
+          <circle cx="200" cy="160" r="110" fill="url(#webGlow)" />
 
-  <footer>&copy; 2026 Aqeeb Studio. All rights reserved.</footer>
+          <!-- Web Spokes -->
+          <g stroke="rgba(56,189,248,0.22)" stroke-width="1">
+            <line x1="200" y1="30" x2="200" y2="290" />
+            <line x1="70" y1="160" x2="330" y2="160" />
+            <line x1="108" y1="68" x2="292" y2="252" />
+            <line x1="292" y1="68" x2="108" y2="252" />
+          </g>
+
+          <!-- Silk Trap Ring -->
+          <polygon points="200,82 256,104 278,160 256,216 200,238 144,216 122,160 144,104" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" fill="rgba(56,189,248,0.05)" />
+
+          <!-- Floating Food Orbs -->
+          <circle cx="96" cy="108" r="5" fill="#10b981" />
+          <circle cx="312" cy="118" r="6" fill="#f59e0b" />
+          <circle cx="122" cy="242" r="4.5" fill="#a855f7" />
+          <circle cx="298" cy="226" r="5.5" fill="#38bdf8" />
+          <circle cx="244" cy="64" r="4" fill="#f43f5e" />
+
+          <!-- Stylized Arachnid Core -->
+          <g stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round">
+            <path d="M180 152 L152 132 L138 144" />
+            <path d="M178 162 L148 164 L136 180" />
+            <path d="M184 172 L158 192 L150 212" />
+            <path d="M220 152 L248 132 L262 144" />
+            <path d="M222 162 L252 164 L264 180" />
+            <path d="M216 172 L242 192 L250 212" />
+          </g>
+          <ellipse cx="200" cy="164" rx="22" ry="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2" />
+          <circle cx="200" cy="142" r="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+          <circle cx="195" cy="138" r="2.2" fill="#38bdf8" />
+          <circle cx="205" cy="138" r="2.2" fill="#38bdf8" />
+        </svg>
+        <div class="radar-footer">
+          <span>COM.AQEEBSTUDIO.SWALLOWIO</span>
+          <span>CLOUD SAVE READY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mechanics">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Core Design</div>
+        <h2>Built for skill, not luck.</h2>
+      </div>
+      <p class="section-sub">
+        Every match balances positioning, web timing, and risk-reward hunting inside a massive 18,000-unit arena.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="tile span-7">
+        <div class="tile-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+        </div>
+        <h3>Tactical Web Traps &amp; Hard-Lock Combos</h3>
+        <p>
+          Fire directional silk webs to immobilize faster predators or stop fleeing prey. Chain a second web hit within 5 seconds to trigger a Hard-Lock cage—forcing rivals to snap the glowing knot before you close in.
+        </p>
+      </article>
+
+      <article class="tile span-5">
+        <div class="tile-icon" style="color: var(--emerald);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>10-Tier Permanent RPG Upgrades</h3>
+        <p>
+          Invest arena coins into Starting Mass, Web Reload Speed, Passive Suction, Boost Efficiency, and Power-Up Duration for lasting progression.
+        </p>
+      </article>
+
+      <article class="tile span-5">
+        <div class="tile-icon" style="color: var(--amber);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <h3>Ranked Trophy Road &amp; Quests</h3>
+        <p>
+          Climb from Bronze Crawler to Apex Predator across Daily, Weekly, and 6-Stage Lifetime quests—with Google Play Games Cloud Save built in.
+        </p>
+      </article>
+
+      <article class="tile span-7">
+        <div class="tile-icon" style="color: #a855f7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg>
+        </div>
+        <h3>Pro Touch Controls &amp; Custom HUD</h3>
+        <p>
+          Switch between Floating and Fixed joysticks, flip left/right-handed sides, fine-tune sensitivity, and drag-and-resize your Shoot Web button anywhere on screen.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="evolutions" style="padding-top: 12px;">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Arachnid Hangar</div>
+        <h2>Four distinct spider evolutions.</h2>
+      </div>
+      <p class="section-sub">
+        Pair your favorite rig with custom Web Skins, Chroma palettes, and Wake Trails.
+      </p>
+    </div>
+
+    <div class="evo-grid">
+      <div class="evo-card">
+        <span class="evo-tier">TIER 01 &middot; STARTER</span>
+        <div class="evo-name">Classic Arachnid</div>
+        <p class="evo-desc">Balanced triple-horn arena chassis tuned for sharp turning and rapid escapes.</p>
+        <div class="evo-bar" style="background: #38bdf8;"></div>
+      </div>
+      <div class="evo-card">
+        <span class="evo-tier">TIER 02 &middot; LEVEL 3</span>
+        <div class="evo-name">Plasma Tarantula</div>
+        <p class="evo-desc">Sleek cybernetic armor plating accented with live neon circuit channels.</p>
+        <div class="evo-bar" style="background: #10b981;"></div>
+      </div>
+      <div class="evo-card">
+        <span class="evo-tier">TIER 03 &middot; LEVEL 6</span>
+        <div class="evo-name">Astral Arachnid</div>
+        <p class="evo-desc">Prismatic crystal stripes paired with a luminous starlight dorsal crest.</p>
+        <div class="evo-bar" style="background: #a855f7;"></div>
+      </div>
+      <div class="evo-card">
+        <span class="evo-tier">TIER 04 &middot; LEVEL 10</span>
+        <div class="evo-name">Hyperion Void Boss</div>
+        <p class="evo-desc">Cosmic warlord exo-armor crowned with an orbiting energy halo.</p>
+        <div class="evo-bar" style="background: #f59e0b;"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <a class="brand" href="index.html" style="margin-bottom: 12px;">AQEEB STUDIO</a>
+        <p style="max-width: 320px;">
+          Independent Android game studio crafting responsive, skill-driven arcade experiences.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Swallow.io</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.aqeebstudio.swallowio" target="_blank" rel="noopener">Google Play Store</a>
+        <a href="#mechanics">Gameplay Mechanics</a>
+        <a href="#evolutions">Spider Evolutions</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal &amp; Support</h4>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:Aqeebuddin75@gmail.com">Aqeebuddin75@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Aqeeb Studio. All rights reserved.</span>
+      <span>Package: com.aqeebstudio.swallowio</span>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle interactive silk-web node background in the hero
+    const canvas = document.getElementById("arena-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h, nodes = [];
+    const mouse = { x: -999, y: -999 };
+
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+      const count = Math.min(44, Math.floor((w * h) / 22000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 1
+      }));
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.16})`;
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (dm < 160) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dm / 160) * 0.28})`;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    resize();
+    tick();
+  </script>
 </body>
 </html>
